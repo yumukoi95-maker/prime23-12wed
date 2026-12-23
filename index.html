@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DELIVERY EXPRESS: PRIME EDITION</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b132b;
+      --bg-mid: #1c2541;
+      --accent-gold: #fbbf24;
+      --accent-orange: #f97316;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #0b132b 0%, #1c2541 55%, #2b1d42 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    /* Tactile 3D Arcade Buttons */
+    .btn-3d {
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 10px 22px rgba(0, 0, 0, 0.3);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .btn-3d:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Glassmorphic Panels */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Fever Mode Glow */
+    .fever-glow {
+      animation: feverPulse 1.1s infinite alternate;
+      border-color: #fbbf24 !important;
+    }
+    @keyframes feverPulse {
+      0% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.45), inset 0 0 14px rgba(249, 115, 22, 0.25); }
+      100% { box-shadow: 0 0 36px rgba(249, 115, 22, 0.85), inset 0 0 22px rgba(251, 191, 36, 0.45); }
+    }
+
+    /* Screen Shake */
+    .shake {
+      animation: shakeAnim 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shakeAnim {
+      10%, 90% { transform: translate3d(-4px, 0, 0); }
+      20%, 80% { transform: translate3d(6px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+      40%, 60% { transform: translate3d(8px, 0, 0); }
+    }
+
+    /* Pop-in Animation */
+    .pop-in {
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Moving Truck on Title Screen */
+    .truck-drive {
+      animation: truckDrive 11s linear infinite;
+    }
+    @keyframes truckDrive {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(calc(100vw + 220px)); }
+    }
+
+    /* Crane Sway */
+    .crane-sway {
+      transform-origin: top center;
+      animation: craneSway 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes craneSway {
+      0% { transform: rotate(-3deg); }
+      100% { transform: rotate(3deg); }
+    }
+
+    /* Conveyor Belt Stripes */
+    .conveyor-belt {
+      background: repeating-linear-gradient(
+        -45deg,
+        #1e293b,
+        #1e293b 14px,
+        #334155 14px,
+        #334155 28px
+      );
+      background-size: 40px 40px;
+      animation: beltMove 1.1s linear infinite;
+    }
+    @keyframes beltMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 0; }
+    }
+
+    /* Blimp Float */
+    .blimp-float {
+      animation: blimpFloat 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes blimpFloat {
+      0% { transform: translateY(0px) rotate(-1deg); }
+      100% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    /* Boss Hit Flash */
+    .boss-hit {
+      animation: bossHit 0.38s ease;
+    }
+    @keyframes bossHit {
+      0%, 100% { filter: brightness(1); transform: scale(1); }
+      40% { filter: brightness(2.5) saturate(2); transform: scale(0.92) translateX(12px); }
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+      20% { opacity: 0.3; }
+      80% { opacity: 0.25; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(15,23,42,0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 99px; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+  <!-- Ambient Floating Particles Container -->
+  <div id="particles-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+    <div id="toast-content" class="px-5 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg shadow-2xl border border-white/20 flex items-center gap-2"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. TITLE SCREEN                                           -->
+  <!-- ========================================================= -->
+  <section id="screen-title" class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+    <!-- Golden Hour Skyline SVG Backdrop -->
+    <div class="absolute inset-x-0 bottom-0 pointer-events-none opacity-80 z-0">
+      <svg viewBox="0 0 1440 320" class="w-full h-44 sm:h-64 preserve-3d" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f97316" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#0b132b" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="320" fill="url(#skyGlow)"/>
+        <!-- Sun -->
+        <circle cx="720" cy="190" r="95" fill="#fbbf24" opacity="0.2"/>
+        <circle cx="720" cy="190" r="65" fill="#f97316" opacity="0.25"/>
+        <!-- City Buildings -->
+        <path d="M0,260 L0,150 L70,150 L70,260 L90,260 L90,110 L165,110 L165,260 L190,260 L190,170 L260,170 L260,260 L290,260 L290,90 L380,90 L380,260 L420,260 L420,145 L510,145 L510,260 L540,260 L540,75 L635,75 L635,260 L670,260 L670,160 L770,160 L770,260 L810,260 L810,100 L905,100 L905,260 L940,260 L940,140 L1030,140 L1030,260 L1065,260 L1065,85 L1160,85 L1160,260 L1195,260 L1195,155 L1285,155 L1285,260 L1320,260 L1320,120 L1440,120 L1440,320 L0,320 Z" fill="#0f172a"/>
+        <!-- Highway -->
+        <rect x="0" y="260" width="1440" height="60" fill="#1e293b"/>
+        <line x1="0" y1="290" x2="1440" y2="290" stroke="#fbbf24" stroke-width="4" stroke-dasharray="28 24"/>
+      </svg>
+    </div>
+
+    <!-- Animated SVG Delivery Truck -->
+    <div class="absolute bottom-5 left-0 z-0 pointer-events-none truck-drive">
+      <svg width="160" height="82" viewBox="0 0 160 82">
+        <rect x="8" y="14" width="96" height="48" rx="8" fill="#10b981" stroke="#ecfdf5" stroke-width="2.5"/>
+        <text x="56" y="42" text-anchor="middle" fill="#ffffff" font-family="Fredoka" font-weight="700" font-size="14">PRIME</text>
+        <path d="M104,24 L138,24 L152,44 L152,62 L104,62 Z" fill="#059669" stroke="#ecfdf5" stroke-width="2.5"/>
+        <path d="M110,30 L134,30 L143,43 L110,43 Z" fill="#bae6fd"/>
+        <rect x="148" y="48" width="6" height="7" rx="2" fill="#fde047"/>
+        <circle cx="34" cy="64" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+        <circle cx="34" cy="64" r="4" fill="#e2e8f0"/>
+        <circle cx="126" cy="64" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+        <circle cx="126" cy="64" r="4" fill="#e2e8f0"/>
+      </svg>
+    </div>
+
+    <!-- Main Title Card -->
+    <div class="relative z-10 w-full max-w-xl glass-card rounded-3xl p-6 sm:p-8 text-center border-2 border-amber-400/30 pop-in">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold tracking-wider uppercase mb-3">
+        <span>📦</span> Reach Higher 1A • Unit 3 Prime Review
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-display font-bold tracking-tight bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent drop-shadow-sm">
+        DELIVERY EXPRESS
+      </h1>
+      <p class="text-lg sm:text-xl font-display font-semibold text-cyan-300 tracking-widest uppercase mt-1 mb-6">
+        ★ PRIME EDITION ★
+      </p>
+
+      <!-- Player Name Input -->
+      <div class="mb-5 text-left">
+        <label for="player-name-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5 ml-1">
+          Driver / Team Name
+        </label>
+        <input id="player-name-input" type="text" maxlength="18" value="Prime Driver"
+          class="w-full px-4 py-3 rounded-2xl bg-slate-900/80 border-2 border-slate-600 focus:border-cyan-400 focus:outline-none text-white font-bold text-lg transition"
+          placeholder="Enter your name or team..." />
+      </div>
+
+      <!-- Difficulty Selector -->
+      <div class="mb-6 text-left">
+        <span class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2 ml-1">
+          Select Difficulty
+        </span>
+        <div class="grid grid-cols-2 gap-3">
+          <button id="diff-prime" onclick="selectDifficulty('prime')"
+            class="btn-3d p-3.5 rounded-2xl border-2 border-cyan-400 bg-cyan-600/30 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-lg text-white">PRIME</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-400 text-slate-900 font-extrabold">4 ❤️</span>
+            </div>
+            <p class="text-xs text-cyan-100 mt-1">Challenging timers & full Prime distractors.</p>
+          </button>
+
+          <button id="diff-hardcore" onclick="selectDifficulty('hardcore')"
+            class="btn-3d p-3.5 rounded-2xl border-2 border-slate-600 bg-slate-800/60 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-lg text-rose-300">PRIME+</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-rose-500 text-white font-extrabold">3 ❤️ • 1.5x</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Tighter timers, faster belt, +50% bonus score!</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Start Quest Button -->
+      <button onclick="startGameFromTitle()"
+        class="btn-3d w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-display font-bold text-2xl tracking-wide flex items-center justify-center gap-3">
+        <span>🚚</span> START QUEST <span>⚡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. INTERACTIVE CITY WORLD MAP (HUB)                       -->
+  <!-- ========================================================= -->
+  <section id="screen-hub" class="hidden relative z-10 flex-1 flex flex-col max-w-6xl w-full mx-auto p-3 sm:p-6">
+    <!-- Hub Top Bar -->
+    <header class="glass-card rounded-2xl p-3 sm:p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-2xl shadow-lg">🚚</div>
+        <div>
+          <h2 id="hub-player-name" class="font-display font-bold text-lg sm:text-xl leading-tight text-white">Prime Driver</h2>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span id="hub-diff-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">PRIME MODE</span>
+            <span class="text-amber-300">★ <span id="hub-total-stars">0</span>/24</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-amber-400/30 flex items-center gap-1.5 font-bold text-amber-300 text-sm sm:text-base">
+          <span>🪙</span> <span id="hub-coins">0</span>
+        </div>
+        <div class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-cyan-400/30 flex items-center gap-1.5 font-bold text-cyan-300 text-sm sm:text-base">
+          <span>🏆</span> <span id="hub-score">0</span>
+        </div>
+        <button onclick="openMasteryModal()" class="btn-3d px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+          <span>📊</span> Mastery
+        </button>
+        <button onclick="toggleMute()" class="btn-3d p-2 rounded-xl bg-slate-700 text-white text-sm" title="Toggle Sound">
+          <span class="mute-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Map Title & Teacher Unlock Toggle -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-display font-bold text-white">City Delivery Map</h1>
+        <p class="text-xs sm:text-sm text-slate-300">Complete all 7 Neighborhood Zones to unlock the Grand Prime Boss Showdown!</p>
+      </div>
+      <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-600 cursor-pointer text-xs font-semibold text-slate-300 hover:text-white">
+        <input id="teacher-unlock-toggle" type="checkbox" onchange="toggleTeacherUnlock(this.checked)" class="accent-amber-400 w-4 h-4 rounded">
+        <span>👩‍🏫 Teacher Unlock All</span>
+      </label>
+    </div>
+
+    <!-- 8-Zone Grid -->
+    <div id="hub-zones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-8">
+      <!-- Dynamically rendered -->
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. GAMEPLAY ARENA                                         -->
+  <!-- ========================================================= -->
+  <section id="screen-game" class="hidden relative z-10 flex-1 flex flex-col max-w-5xl w-full mx-auto p-3 sm:p-5">
+    <!-- Top HUD -->
+    <header id="game-hud" class="glass-card rounded-2xl p-2.5 sm:p-3.5 mb-4 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button onclick="exitToHub()" class="btn-3d px-3 py-1.5 rounded-xl bg-slate-700 text-white font-bold text-xs sm:text-sm">
+            ← Map
+          </button>
+          <div>
+            <div id="hud-zone-title" class="font-display font-bold text-sm sm:text-base text-white leading-tight">Zone 1</div>
+            <div id="hud-stage-label" class="text-[11px] sm:text-xs text-cyan-300 font-semibold">Stage A</div>
+          </div>
+        </div>
+
+        <!-- Center Stats -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="hud-hearts" class="flex items-center gap-0.5 text-base sm:text-lg" title="Lives"></div>
+          <div id="hud-combo" class="px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-600 font-display font-bold text-xs sm:text-sm text-amber-300">
+            x1
+          </div>
+          <div class="px-2.5 py-1 rounded-xl bg-slate-900/80 border border-cyan-400/30 font-bold text-xs sm:text-sm text-cyan-300">
+            <span id="hud-score">0</span> pts
+          </div>
+          <div class="hidden sm:flex px-2.5 py-1 rounded-xl bg-slate-900/80 border border-amber-400/30 font-bold text-xs sm:text-sm text-amber-300 items-center gap-1">
+            🪙 <span id="hud-coins">0</span>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5">
+          <button id="btn-hint" onclick="useHint()" class="btn-3d px-2.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs flex items-center gap-1" title="Spend 15 coins for a Hint">
+            💡 <span class="hidden sm:inline">Hint</span> (15🪙)
+          </button>
+          <button onclick="toggleMute()" class="btn-3d p-1.5 sm:p-2 rounded-xl bg-slate-700 text-white text-xs sm:text-sm">
+            <span class="mute-icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress & Timer Bars -->
+      <div class="mt-2.5 grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-7 sm:col-span-8">
+          <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden border border-white/10">
+            <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="col-span-5 sm:col-span-4 flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-300">⏱️</span>
+          <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-white/10">
+            <div id="hud-timer-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-100" style="width: 100%"></div>
+          </div>
+          <span id="hud-timer-text" class="text-xs font-mono font-bold text-amber-300 w-7 text-right">20s</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Stage Container -->
+    <main id="game-stage" class="flex-1 glass-card rounded-3xl p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+      <!-- Each Zone injects its unique interactive UI here -->
+    </main>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. MODALS (LEVEL COMPLETE / MASTERY REPORT)               -->
+  <!-- ========================================================= -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="modal-box" class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-7 border-2 border-amber-400/40 pop-in max-h-[90vh] overflow-y-auto">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT ENGINE                                         -->
+  <!-- ========================================================= -->
+  <script>
+    /* ============================================================
+       1. AUDIO & SPEECH ENGINE (Web Audio API + Web Speech API)
+       ============================================================ */
+    const AudioEngine = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) ctx = new AudioContext();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playTone(freq, type, duration, vol = 0.15, delay = 0) {
+        if (STATE.muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+        gain.gain.setValueAtTime(vol, c.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(c.currentTime + delay);
+        osc.stop(c.currentTime + delay + duration);
+      }
+
+      return {
+        click() { playTone(520, 'sine', 0.06, 0.1); },
+        coin() {
+          playTone(987, 'sine', 0.1, 0.14, 0);
+          playTone(1318, 'sine', 0.18, 0.14, 0.07);
+        },
+        crane() {
+          playTone(220, 'triangle', 0.15, 0.08, 0);
+          playTone(300, 'triangle', 0.15, 0.08, 0.08);
+        },
+        correct(streak = 1) {
+          const base = 440 + Math.min(streak, 6) * 55;
+          playTone(base, 'triangle', 0.12, 0.16, 0);
+          playTone(base * 1.25, 'triangle', 0.18, 0.16, 0.08);
+        },
+        wrong() {
+          playTone(185, 'sawtooth', 0.18, 0.14, 0);
+          playTone(145, 'sawtooth', 0.25, 0.14, 0.12);
+        },
+        bossHit() {
+          playTone(160, 'square', 0.1, 0.18, 0);
+          playTone(520, 'triangle', 0.14, 0.16, 0.06);
+          playTone(780, 'sine', 0.2, 0.14, 0.12);
+        },
+        victory() {
+          const notes = [523, 659, 784, 1046];
+          notes.forEach((n, i) => playTone(n, 'triangle', 0.26, 0.16, i * 0.11));
+        },
+        speak(text) {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = 0.92;
+          const voices = window.speechSynthesis.getVoices();
+          const preferred = voices.find(v => /en/i.test(v.lang) && /(male|daniel|alex|david|google us english)/i.test(v.name))
+                         || voices.find(v => /en-US/i.test(v.lang))
+                         || voices[0];
+          if (preferred) utter.voice = preferred;
+          window.speechSynthesis.speak(utter);
+        }
+      };
+    })();
+
+    /* ============================================================
+       2. GLOBAL STATE & CURRICULUM METADATA
+       ============================================================ */
+    const ZONES = [
+      { id: 1, title: "Dock 8: Phonics Crane", skill: "Long i (igh, ie, y)", icon: "🏗️", color: "from-cyan-500 to-blue-600", domain: "phonics" },
+      { id: 2, title: "Daily News Express", skill: "Reading, Poem & Genre", icon: "📰", color: "from-amber-500 to-orange-600", domain: "reading" },
+      { id: 3, title: "Prime Market Vault", skill: "Money, Wants & Needs", icon: "💰", color: "from-emerald-500 to-teal-600", domain: "money" },
+      { id: 4, title: "Factory Conveyor", skill: "Grammar: be & have", icon: "🏭", color: "from-rose-500 to-pink-600", domain: "grammar" },
+      { id: 5, title: "Neighborhood Dispatch", skill: "Vocab & Academic Talk", icon: "🏘️", color: "from-violet-500 to-purple-600", domain: "vocab" },
+      { id: 6, title: "Idea Web Architect", skill: "Thinking Map Details", icon: "🕸️", color: "from-sky-500 to-indigo-600", domain: "ideaweb" },
+      { id: 7, title: "Post Office Studio", skill: "Thank You Letter Lab", icon: "✉️", color: "from-fuchsia-500 to-rose-600", domain: "writing" },
+      { id: 8, title: "Grand Prime Showdown", skill: "FINAL BOSS GAUNTLET", icon: "🎈", color: "from-amber-400 via-red-500 to-purple-600", domain: "boss", isBoss: true }
+    ];
+
+    const DOMAIN_LABELS = {
+      phonics: "Phonics (Long i: igh, ie, y)",
+      reading: "Reading Strategy, Poem & Genre",
+      money: "Money Math, Wants & Needs",
+      grammar: "Grammar (Subject-Verb Agreement)",
+      vocab: "Academic Vocabulary & Talk",
+      ideaweb: "Thinking Map (Idea Web)",
+      writing: "Thank You Letter & Focus"
+    };
+
+    const STATE = {
+      playerName: "Prime Driver",
+      difficulty: "prime", // 'prime' | 'hardcore'
+      muted: false,
+      teacherUnlock: false,
+      coins: 30,
+      totalScore: 0,
+      progress: {}, // { 1: { stars: 0, bestScore: 0, completed: false }, ... }
+      skills: {
+        phonics: { c: 0, t: 0 },
+        reading: { c: 0, t: 0 },
+        money:   { c: 0, t: 0 },
+        grammar: { c: 0, t: 0 },
+        vocab:   { c: 0, t: 0 },
+        ideaweb: { c: 0, t: 0 },
+        writing: { c: 0, t: 0 }
+      },
+      // Active session
+      activeZone: null,
+      hearts: 4,
+      maxHearts: 4,
+      streak: 0,
+      score: 0,
+      sessionCoins: 0,
+      roundIndex: 0,
+      totalRounds: 0,
+      timerId: null,
+      timeLeft: 0,
+      maxTime: 20,
+      hintAction: null,
+      hintUsed: false,
+      locked: false
+    };
+
+    ZONES.forEach(z => {
+      STATE.progress[z.id] = { stars: 0, bestScore: 0, completed: false };
+    });
+
+    /* ============================================================
+       3. UI HELPERS, PARTICLES, TOASTS & CONFETTI
+       ============================================================ */
+    function initParticles() {
+      const container = document.getElementById('particles-bg');
+      const colors = ['#fbbf24', '#06b6d4', '#f97316', '#10b981', '#a855f7'];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 6 + Math.random() * 14;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = (10 + Math.random() * 14) + 's';
+        p.style.animationDelay = (-Math.random() * 15) + 's';
+        container.appendChild(p);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const content = document.getElementById('toast-content');
+      const styles = {
+        success: 'bg-emerald-500 text-slate-950',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-cyan-500 text-slate-950',
+        fever: 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950'
+      };
+      content.className = `px-5 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg shadow-2xl border border-white/25 flex items-center gap-2 ${styles[type] || styles.info}`;
+      content.innerHTML = msg;
+      banner.classList.remove('opacity-0', '-translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', '-translate-y-4');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 1700);
+    }
+
+    function triggerShake() {
+      const stage = document.getElementById('game-stage');
+      stage.classList.remove('shake');
+      void stage.offsetWidth;
+      stage.classList.add('shake');
+    }
+
+    function launchConfetti(durationMs = 2600) {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.5,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: ['#fbbf24', '#06b6d4', '#10b981', '#f43f5e', '#a855f7', '#ffffff'][Math.floor(Math.random() * 6)]
+      }));
+      const start = performance.now();
+      function frame(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (now - start < durationMs) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* ============================================================
+       4. NAVIGATION, TITLE & HUB LOGIC
+       ============================================================ */
+    function selectDifficulty(diff) {
+      AudioEngine.click();
+      STATE.difficulty = diff;
+      const btnPrime = document.getElementById('diff-prime');
+      const btnHard = document.getElementById('diff-hardcore');
+      if (diff === 'prime') {
+        btnPrime.className = "btn-3d p-3.5 rounded-2xl border-2 border-cyan-400 bg-cyan-600/30 text-left transition";
+        btnHard.className = "btn-3d p-3.5 rounded-2xl border-2 border-slate-600 bg-slate-800/60 text-left transition";
+      } else {
+        btnHard.className = "btn-3d p-3.5 rounded-2xl border-2 border-rose-400 bg-rose-600/30 text-left transition";
+        btnPrime.className = "btn-3d p-3.5 rounded-2xl border-2 border-slate-600 bg-slate-800/60 text-left transition";
+      }
+    }
+
+    function startGameFromTitle() {
+      AudioEngine.victory();
+      const input = document.getElementById('player-name-input').value.trim();
+      STATE.playerName = input || "Prime Driver";
+      showScreen('hub');
+      renderHub();
+    }
+
+    function showScreen(name) {
+      ['title', 'hub', 'game'].forEach(s => {
+        document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== name);
+      });
+    }
+
+    function toggleMute() {
+      STATE.muted = !STATE.muted;
+      document.querySelectorAll('.mute-icon').forEach(el => {
+        el.textContent = STATE.muted ? '🔇' : '🔊';
+      });
+    }
+
+    function toggleTeacherUnlock(checked) {
+      AudioEngine.click();
+      STATE.teacherUnlock = checked;
+      renderHub();
+      showToast(checked ? '👩‍🏫 All Zones & Boss Unlocked!' : '🔒 Standard Progression Active', 'info');
+    }
+
+    function renderHub() {
+      document.getElementById('hub-player-name').textContent = STATE.playerName;
+      const diffBadge = document.getElementById('hub-diff-badge');
+      diffBadge.textContent = STATE.difficulty === 'hardcore' ? 'PRIME+ HARDCORE (1.5x)' : 'PRIME MODE';
+      diffBadge.className = STATE.difficulty === 'hardcore'
+        ? 'px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30'
+        : 'px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30';
+
+      const totalStars = Object.values(STATE.progress).reduce((s, p) => s + p.stars, 0);
+      document.getElementById('hub-total-stars').textContent = totalStars;
+      document.getElementById('hub-coins').textContent = STATE.coins;
+      document.getElementById('hub-score').textContent = STATE.totalScore;
+
+      const allSevenDone = [1, 2, 3, 4, 5, 6, 7].every(id => STATE.progress[id].completed);
+      const grid = document.getElementById('hub-zones-grid');
+      grid.innerHTML = '';
+
+      ZONES.forEach(z => {
+        const prog = STATE.progress[z.id];
+        const locked = z.isBoss && !allSevenDone && !STATE.teacherUnlock;
+        const starsHtml = [1, 2, 3].map(i =>
+          `<span class="${i <= prog.stars ? 'text-amber-400' : 'text-slate-600'}">★</span>`
+        ).join('');
+
+        const card = document.createElement('button');
+        card.disabled = locked;
+        card.onclick = () => startZone(z.id);
+        card.className = `btn-3d text-left p-4 rounded-3xl border-2 transition flex flex-col justify-between min-h-[168px] ${
+          locked
+            ? 'bg-slate-900/70 border-slate-700'
+            : z.isBoss
+              ? 'bg-gradient-to-br from-amber-500/25 via-rose-600/25 to-purple-700/35 border-amber-400/60'
+              : 'glass-card border-white/15 hover:border-cyan-400/60'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${z.color} flex items-center justify-center text-2xl shadow-lg">
+                ${locked ? '🔒' : z.icon}
+              </div>
+              <div class="text-right">
+                <div class="text-lg tracking-widest">${starsHtml}</div>
+                <div class="text-[11px] font-bold text-slate-400">${prog.bestScore > 0 ? prog.bestScore + ' pts' : 'NEW'}</div>
+              </div>
+            </div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider ${z.isBoss ? 'text-amber-300' : 'text-cyan-300'}">
+              ${z.isBoss ? 'Zone 8 • Final Boss' : 'Zone ' + z.id}
+            </div>
+            <h3 class="font-display font-bold text-lg text-white leading-snug mt-0.5">${z.title}</h3>
+          </div>
+          <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-slate-300">
+            <span>${z.skill}</span>
+            <span class="${locked ? 'text-slate-500' : 'text-amber-300 font-bold'}">${locked ? 'Finish 1–7' : 'PLAY →'}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ============================================================
+       5. CORE GAMEPLAY LOOP & HUD MANAGEMENT
+       ============================================================ */
+    function startZone(zoneId) {
+      AudioEngine.click();
+      stopTimer();
+      const zone = ZONES.find(z => z.id === zoneId);
+      STATE.activeZone = zone;
+      STATE.maxHearts = STATE.difficulty === 'hardcore' ? 3 : 4;
+      STATE.hearts = STATE.maxHearts;
+      STATE.streak = 0;
+      STATE.score = 0;
+      STATE.sessionCoins = 0;
+      STATE.roundIndex = 0;
+      STATE.hintAction = null;
+      STATE.hintUsed = false;
+      STATE.locked = false;
+
+      document.getElementById('hud-zone-title').textContent = `${zone.icon} ${zone.title}`;
+      showScreen('game');
+      updateHUD();
+
+      const starters = {
+        1: startZone1,
+        2: startZone2,
+        3: startZone3,
+        4: startZone4,
+        5: startZone5,
+        6: startZone6,
+        7: startZone7,
+        8: startZone8
+      };
+      starters[zoneId]();
+    }
+
+    function exitToHub() {
+      AudioEngine.click();
+      stopTimer();
+      showScreen('hub');
+      renderHub();
+    }
+
+    function updateHUD() {
+      const heartsEl = document.getElementById('hud-hearts');
+      heartsEl.innerHTML = Array.from({ length: STATE.maxHearts }, (_, i) =>
+        `<span>${i < STATE.hearts ? '❤️' : '🖤'}</span>`
+      ).join('');
+
+      const mult = Math.min(5, 1 + Math.floor(STATE.streak / 2));
+      const comboEl = document.getElementById('hud-combo');
+      const hudEl = document.getElementById('game-hud');
+      if (mult >= 3) {
+        comboEl.textContent = `🔥 x${mult} FEVER!`;
+        comboEl.className = "px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-display font-bold text-xs sm:text-sm";
+        hudEl.classList.add('fever-glow');
+      } else {
+        comboEl.textContent = `x${mult}`;
+        comboEl.className = "px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-600 font-display font-bold text-xs sm:text-sm text-amber-300";
+        hudEl.classList.remove('fever-glow');
+      }
+
+      document.getElementById('hud-score').textContent = STATE.score;
+      document.getElementById('hud-coins').textContent = STATE.coins;
+
+      const pct = STATE.totalRounds > 0 ? Math.min(100, Math.round((STATE.roundIndex / STATE.totalRounds) * 100)) : 0;
+      document.getElementById('hud-progress-bar').style.width = pct + '%';
+
+      const hintBtn = document.getElementById('btn-hint');
+      hintBtn.disabled = !STATE.hintAction || STATE.hintUsed || STATE.coins < 15;
+    }
+
+    function startTimer(seconds, onTimeout) {
+      stopTimer();
+      const mult = STATE.difficulty === 'hardcore' ? 0.72 : 1;
+      STATE.maxTime = Math.max(8, Math.round(seconds * mult));
+      STATE.timeLeft = STATE.maxTime;
+      renderTimer();
+      STATE.timerId = setInterval(() => {
+        STATE.timeLeft -= 0.1;
+        if (STATE.timeLeft <= 0) {
+          STATE.timeLeft = 0;
+          renderTimer();
+          stopTimer();
+          onTimeout();
+        } else {
+          renderTimer();
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (STATE.timerId) {
+        clearInterval(STATE.timerId);
+        STATE.timerId = null;
+      }
+    }
+
+    function renderTimer() {
+      const pct = Math.max(0, (STATE.timeLeft / STATE.maxTime) * 100);
+      document.getElementById('hud-timer-bar').style.width = pct + '%';
+      document.getElementById('hud-timer-text').textContent = Math.ceil(STATE.timeLeft) + 's';
+    }
+
+    function recordAnswer(isCorrect, domain, customMsg = '') {
+      if (domain && STATE.skills[domain]) {
+        STATE.skills[domain].t += 1;
+        if (isCorrect) STATE.skills[domain].c += 1;
+      }
+
+      if (isCorrect) {
+        STATE.streak += 1;
+        const mult = Math.min(5, 1 + Math.floor(STATE.streak / 2));
+        const diffBonus = STATE.difficulty === 'hardcore' ? 1.5 : 1;
+        const pts = Math.round(100 * mult * diffBonus);
+        const earnedCoins = 5 + mult * 2;
+        STATE.score += pts;
+        STATE.coins += earnedCoins;
+        STATE.sessionCoins += earnedCoins;
+        AudioEngine.correct(STATE.streak);
+        showToast(customMsg || `✅ +${pts} pts! (+${earnedCoins} 🪙)`, mult >= 3 ? 'fever' : 'success');
+      } else {
+        STATE.streak = 0;
+        STATE.hearts -= 1;
+        AudioEngine.wrong();
+        triggerShake();
+        showToast(customMsg || `❌ Oops! Lost a heart!`, 'error');
+      }
+      updateHUD();
+
+      if (STATE.hearts <= 0) {
+        stopTimer();
+        setTimeout(() => showEndModal(false), 650);
+        return false;
+      }
+      return true;
+    }
+
+    function useHint() {
+      if (!STATE.hintAction || STATE.hintUsed || STATE.coins < 15) return;
+      AudioEngine.coin();
+      STATE.coins -= 15;
+      STATE.hintUsed = true;
+      STATE.hintAction();
+      updateHUD();
+    }
+
+    function finishZone(won = true) {
+      stopTimer();
+      if (won) {
+        AudioEngine.victory();
+        launchConfetti(3200);
+        const zId = STATE.activeZone.id;
+        const heartRatio = STATE.hearts / STATE.maxHearts;
+        const stars = heartRatio >= 0.75 ? 3 : heartRatio >= 0.5 ? 2 : 1;
+        const prev = STATE.progress[zId];
+        prev.completed = true;
+        prev.stars = Math.max(prev.stars, stars);
+        if (STATE.score > prev.bestScore) {
+          STATE.totalScore += (STATE.score - prev.bestScore);
+          prev.bestScore = STATE.score;
+        }
+        showEndModal(true, stars);
+      } else {
+        showEndModal(false, 0);
+      }
+    }
+
+    function showEndModal(won, stars = 0) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      const z = STATE.activeZone;
+      const starRow = [1, 2, 3].map(i =>
+        `<span class="text-4xl ${i <= stars ? 'text-amber-400 drop-shadow' : 'text-slate-600'}">★</span>`
+      ).join('');
+
+      let rankBadge = '';
+      if (won && z.isBoss) {
+        const rank = stars === 3 ? 'S' : stars === 2 ? 'A' : 'B';
+        rankBadge = `
+          <div class="my-3 inline-block px-6 py-2 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-500 text-slate-950 font-display font-extrabold text-3xl shadow-xl">
+            🏆 GOLDEN TROPHY RANK: ${rank}
+          </div>`;
+      }
+
+      box.innerHTML = `
+        <div class="text-center">
+          <div class="text-5xl mb-2">${won ? (z.isBoss ? '🏆' : '🎉') : '💥'}</div>
+          <h2 class="font-display font-bold text-3xl text-white">${won ? (z.isBoss ? 'PRIME CHAMPION!' : 'DELIVERY COMPLETE!') : 'OUT OF HEARTS!'}</h2>
+          <p class="text-sm text-cyan-300 font-semibold mt-1">${z.title}</p>
+          ${won ? `<div class="my-3 flex justify-center gap-2">${starRow}</div>` : ''}
+          ${rankBadge}
+          <div class="grid grid-cols-2 gap-3 my-5">
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-white/10">
+              <div class="text-xs text-slate-400 font-bold uppercase">Score</div>
+              <div class="text-2xl font-display font-bold text-cyan-300">${STATE.score}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-white/10">
+              <div class="text-xs text-slate-400 font-bold uppercase">Coins Earned</div>
+              <div class="text-2xl font-display font-bold text-amber-300">+${STATE.sessionCoins} 🪙</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5 justify-center">
+            <button onclick="closeModal(); startZone(${z.id})" class="btn-3d px-5 py-3 rounded-2xl bg-cyan-500 text-slate-950 font-display font-bold">
+              🔄 Replay
+            </button>
+            <button onclick="closeModal(); exitToHub()" class="btn-3d px-5 py-3 rounded-2xl bg-slate-700 text-white font-display font-bold">
+              🗺️ City Map
+            </button>
+            ${won && z.isBoss ? `
+              <button onclick="openMasteryModal()" class="btn-3d px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-display font-bold">
+                📊 Mastery Report
+              </button>` : ''}
+          </div>
+        </div>
+      `;
+      overlay.classList.remove('hidden');
+    }
+
+    function openMasteryModal() {
+      AudioEngine.click();
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+
+      const rows = Object.keys(DOMAIN_LABELS).map(key => {
+        const st = STATE.skills[key];
+        const pct = st.t > 0 ? Math.round((st.c / st.t) * 100) : 0;
+        const barColor = pct >= 80 ? 'from-emerald-400 to-cyan-400' : pct >= 50 ? 'from-amber-400 to-orange-400' : 'from-rose-500 to-pink-500';
+        return `
+          <div class="mb-3">
+            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+              <span class="text-slate-200">${DOMAIN_LABELS[key]}</span>
+              <span class="text-cyan-300">${st.t > 0 ? `${pct}% (${st.c}/${st.t})` : 'Not played'}</span>
+            </div>
+            <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden border border-white/10">
+              <div class="h-full bg-gradient-to-r ${barColor} transition-all" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-bold text-2xl text-white">📊 Prime Mastery Report</h2>
+            <button onclick="closeModal()" class="btn-3d px-3 py-1 rounded-xl bg-slate-700 text-white font-bold text-sm">✕</button>
+          </div>
+          <p class="text-xs text-slate-300 mb-4">Accuracy breakdown for <strong>${STATE.playerName}</strong> across all 7 Reach Higher 1A Unit 3 domains:</p>
+          ${rows}
+          <div class="mt-5 text-center">
+            <button onclick="closeModal()" class="btn-3d px-6 py-2.5 rounded-2xl bg-amber-400 text-slate-950 font-display font-bold">
+              Awesome!
+            </button>
+          </div>
+        </div>
+      `;
+      overlay.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    /* ============================================================
+       ZONE 1: DOCK 8 — PHONICS CARGO CRANE (igh, ie, y + Traps)
+       ============================================================ */
+    const Z1_SORT_POOL = [
+      { word: "right", ans: "igh" }, { word: "light", ans: "igh" },
+      { word: "tie", ans: "ie" }, { word: "pie", ans: "ie" },
+      { word: "fly", ans: "y" }, { word: "fry", ans: "y" },
+      { word: "bright", ans: "igh" }, { word: "night", ans: "igh" },
+      { word: "flight", ans: "igh" }, { word: "high", ans: "igh" },
+      { word: "lie", ans: "ie" }, { word: "tries", ans: "ie" },
+      { word: "sky", ans: "y" }, { word: "cry", ans: "y" },
+      { word: "spy", ans: "y" }, { word: "dry", ans: "y" },
+      { word: "eight", ans: "trap", why: "'eight' has a Long A sound, not Long i!" },
+      { word: "piece", ans: "trap", why: "'piece' has a Long E sound, not Long i!" },
+      { word: "happy", ans: "trap", why: "'happy' ends in a Long E sound, not Long i!" },
+      { word: "money", ans: "trap", why: "'money' ends in a Long E sound, not Long i!" }
+    ];
+
+    const Z1_FORGE_POOL = [
+      { pre: "r", post: "t", ans: "igh", word: "right" },
+      { pre: "p", post: "", ans: "ie", word: "pie" },
+      { pre: "fr", post: "", ans: "y", word: "fry" },
+      { pre: "br", post: "t", ans: "igh", word: "bright" },
+      { pre: "t", post: "", ans: "ie", word: "tie" },
+      { pre: "sk", post: "", ans: "y", word: "sky" }
+    ];
+
+    let z1Queue = [];
+    function startZone1() {
+      const sortItems = shuffle(Z1_SORT_POOL).slice(0, 8).map(x => ({ stage: 'A', ...x }));
+      const forgeItems = shuffle(Z1_FORGE_POOL).slice(0, 4).map(x => ({ stage: 'B', ...x }));
+      z1Queue = [...sortItems, ...forgeItems];
+      STATE.totalRounds = z1Queue.length;
+      renderZone1Round();
+    }
+
+    function renderZone1Round() {
+      if (STATE.roundIndex >= z1Queue.length) return finishZone(true);
+      const item = z1Queue[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+      document.getElementById('hud-stage-label').textContent = item.stage === 'A'
+        ? `Stage A: Cargo Sort (${STATE.roundIndex + 1}/${z1Queue.length})`
+        : `Stage B: Spelling Forge (${STATE.roundIndex + 1}/${z1Queue.length})`;
+
+      const stage = document.getElementById('game-stage');
+      AudioEngine.crane();
+
+      if (item.stage === 'A') {
+        STATE.hintAction = () => {
+          const wrongBtns = [...document.querySelectorAll('.z1-bin')].filter(b => b.dataset.bin !== item.ans);
+          if (wrongBtns.length) wrongBtns[0].disabled = true;
+          showToast('💡 Eliminated 1 wrong bin!', 'info');
+        };
+        updateHUD();
+
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase">Dock #8 • Long i Phonics</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Drop the cargo crate into the right bin!</h3>
+            </div>
+
+            <!-- Animated Crane & Crate -->
+            <div class="relative flex flex-col items-center">
+              <div class="w-48 h-3 bg-amber-500 rounded-full shadow-lg"></div>
+              <div class="crane-sway flex flex-col items-center">
+                <div class="w-1.5 h-10 bg-slate-400"></div>
+                <div class="px-8 py-5 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-amber-200 shadow-2xl flex items-center gap-3">
+                  <span class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-wide">${item.word}</span>
+                  <button onclick="AudioEngine.speak('${item.word}')" class="btn-3d w-10 h-10 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center text-lg" title="Listen">🔊</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Cargo Bins -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
+              <button data-bin="igh" onclick="checkZone1Sort('igh')" class="z1-bin btn-3d py-4 px-3 rounded-2xl bg-cyan-600 text-white font-display font-bold text-xl border-2 border-cyan-300/40">IGH</button>
+              <button data-bin="ie" onclick="checkZone1Sort('ie')" class="z1-bin btn-3d py-4 px-3 rounded-2xl bg-emerald-600 text-white font-display font-bold text-xl border-2 border-emerald-300/40">IE</button>
+              <button data-bin="y" onclick="checkZone1Sort('y')" class="z1-bin btn-3d py-4 px-3 rounded-2xl bg-violet-600 text-white font-display font-bold text-xl border-2 border-violet-300/40">Y</button>
+              <button data-bin="trap" onclick="checkZone1Sort('trap')" class="z1-bin btn-3d py-4 px-3 rounded-2xl bg-rose-600 text-white font-display font-bold text-base sm:text-lg border-2 border-rose-300/40">⚠️ TRAP!<br><span class="text-[11px] font-sans font-semibold">Not Long i</span></button>
+            </div>
+          </div>
+        `;
+      } else {
+        STATE.hintAction = () => {
+          AudioEngine.speak(item.word);
+          showToast(`💡 Listen closely to "${item.word}"!`, 'info');
+        };
+        updateHUD();
+
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-5 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase">Stage B • Spelling Forge</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Weld the missing Long-i spelling tile!</h3>
+            </div>
+
+            <div class="flex items-center gap-3 bg-slate-900/80 border-2 border-cyan-400/40 px-8 py-6 rounded-3xl">
+              <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">${item.pre}</span>
+              <span class="px-4 py-1 rounded-xl bg-amber-400/20 border-2 border-dashed border-amber-400 text-amber-300 font-display font-bold text-3xl">___</span>
+              <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">${item.post}</span>
+              <button onclick="AudioEngine.speak('${item.word}')" class="btn-3d ml-2 w-11 h-11 rounded-xl bg-cyan-500 text-slate-950 flex items-center justify-center text-xl">🔊</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 w-full max-w-md">
+              ${shuffle(['igh', 'ie', 'y']).map(opt => `
+                <button onclick="checkZone1Sort('${opt}')" class="btn-3d py-4 rounded-2xl bg-indigo-600 text-white font-display font-bold text-2xl border-2 border-indigo-300/40">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      startTimer(16, () => {
+        if (recordAnswer(false, 'phonics', `⏱️ Time's up! Answer: ${item.ans.toUpperCase()}`)) {
+          STATE.roundIndex++;
+          setTimeout(renderZone1Round, 800);
+        }
+      });
+    }
+
+    function checkZone1Sort(choice) {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const item = z1Queue[STATE.roundIndex];
+      const ok = choice === item.ans;
+      const msg = ok
+        ? (item.why ? `✅ Smart catch! ${item.why}` : '')
+        : (item.why ? `❌ ${item.why}` : `❌ "${item.word}" uses ${item.ans.toUpperCase()}!`);
+      if (recordAnswer(ok, 'phonics', msg)) {
+        STATE.roundIndex++;
+        setTimeout(renderZone1Round, 850);
+      }
+    }
+
+    /* ============================================================
+       ZONE 2: DAILY NEWS EXPRESS — READING, POEM & GENRE LAB
+       ============================================================ */
+    const Z2_ROUNDS = [
+      {
+        type: 'frame',
+        title: 'Every Day News',
+        read: 'I need the paper every day.',
+        askPrompt: 'What question fits "I ask:"?',
+        askChoices: ['What is the paper?', 'Where is the ocean?', 'Who likes to swim?'],
+        askAns: 'What is the paper?',
+        foundChoices: ['The paper is the newspaper.', 'The paper is a skateboard.', 'The paper is a bakery.'],
+        foundAns: 'The paper is the newspaper.'
+      },
+      {
+        type: 'rhyme',
+        source: 'Delivery (Poem)',
+        line: 'A new day is on its way.',
+        rhymes: ['day', 'way']
+      },
+      {
+        type: 'rhyme',
+        source: 'Delivery (Poem)',
+        line: 'Trucks on roads carry loads.',
+        rhymes: ['roads', 'loads']
+      },
+      {
+        type: 'rhyme',
+        source: 'To the Store (Poem)',
+        line: 'Go to the store, I need more.',
+        rhymes: ['store', 'more']
+      },
+      {
+        type: 'rhyme',
+        source: 'To the Store (Poem)',
+        line: 'List is complete, treats to eat.',
+        rhymes: ['complete', 'eat']
+      },
+      {
+        type: 'rhyme',
+        source: 'Rhyming Fun',
+        line: 'I want a hug, I want a bug.',
+        rhymes: ['hug', 'bug']
+      },
+      {
+        type: 'trivia',
+        q: 'How are "Delivery" and "Money" different?',
+        choices: [
+          '"Delivery" is a Poem with rhyming text; "Money" is a Fact Sheet with real facts.',
+          '"Delivery" is a Fact Sheet; "Money" is a Poem.',
+          'Both are thank-you letters.'
+        ],
+        ans: 0
+      },
+      {
+        type: 'trivia',
+        q: 'Who wrote the poem "Delivery" (and has written 100+ books & was a 1st-grade teacher)?',
+        choices: ['Anastasia Suen', 'Wade Zahares', 'Aunt Olga'],
+        ans: 0
+      },
+      {
+        type: 'trivia',
+        q: 'Who illustrated "Delivery" and loves to paint whenever he can?',
+        choices: ['Wade Zahares', 'Anastasia Suen', 'Sophie'],
+        ans: 0
+      },
+      {
+        type: 'trivia',
+        q: 'Which set of words are ACTION VERBS Anastasia Suen uses in "Delivery"?',
+        choices: ['carry, speed, wait', 'is, are, have', 'penny, nickel, dime'],
+        ans: 0
+      }
+    ];
+
+    let z2SelectedRhymes = [];
+    let z2FrameStep = 0;
+
+    function startZone2() {
+      STATE.totalRounds = Z2_ROUNDS.length;
+      renderZone2Round();
+    }
+
+    function renderZone2Round() {
+      if (STATE.roundIndex >= Z2_ROUNDS.length) return finishZone(true);
+      const r = Z2_ROUNDS[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+      z2SelectedRhymes = [];
+      z2FrameStep = 0;
+
+      const stage = document.getElementById('game-stage');
+      document.getElementById('hud-stage-label').textContent = `Round ${STATE.roundIndex + 1}/${Z2_ROUNDS.length}`;
+
+      if (r.type === 'frame') {
+        STATE.hintAction = () => showToast('💡 Look for the question about "the paper"!', 'info');
+        updateHUD();
+        renderZ2Frame(r);
+      } else if (r.type === 'rhyme') {
+        STATE.hintAction = () => showToast(`💡 One of the rhyming words is "${r.rhymes[0]}"!`, 'info');
+        updateHUD();
+        const tokens = r.line.split(' ');
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase">Rhyme Radar • ${r.source}</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Tap the TWO rhyming words in this line!</h3>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2.5 p-6 rounded-3xl bg-slate-900/80 border-2 border-amber-400/30 max-w-2xl">
+              ${tokens.map((tok, idx) => {
+                const clean = tok.replace(/[^a-zA-Z]/g, '').toLowerCase();
+                return `<button id="rhyme-w-${idx}" onclick="tapRhymeWord('${clean}', ${idx})" class="btn-3d px-4 py-2.5 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white font-display font-bold text-xl sm:text-2xl hover:border-amber-400">${tok}</button>`;
+              }).join('')}
+            </div>
+            <p class="text-xs text-slate-400 font-semibold">Selected: <span id="rhyme-count" class="text-amber-300">0</span> / 2</p>
+          </div>
+        `;
+      } else {
+        STATE.hintAction = () => {
+          const btns = [...document.querySelectorAll('.z2-trivia-btn')].filter(b => Number(b.dataset.idx) !== r.ans);
+          if (btns.length) btns[0].disabled = true;
+          showToast('💡 Removed 1 wrong choice!', 'info');
+        };
+        updateHUD();
+        const opts = shuffle(r.choices.map((text, idx) => ({ text, idx })));
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase">Genre & Author Lab</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-2 max-w-2xl">${r.q}</h3>
+            </div>
+            <div class="grid grid-cols-1 gap-3 w-full max-w-xl">
+              ${opts.map(o => `
+                <button data-idx="${o.idx}" onclick="checkZ2Trivia(${o.idx})" class="z2-trivia-btn btn-3d p-4 rounded-2xl bg-slate-800/90 border-2 border-slate-600 hover:border-cyan-400 text-left font-bold text-sm sm:text-base text-white">
+                  ${o.text}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      startTimer(22, () => {
+        if (recordAnswer(false, 'reading', '⏱️ Time up!')) {
+          STATE.roundIndex++;
+          setTimeout(renderZone2Round, 800);
+        }
+      });
+    }
+
+    function renderZ2Frame(r) {
+      const stage = document.getElementById('game-stage');
+      const isStep1 = z2FrameStep === 0;
+      const choices = shuffle(isStep1 ? r.askChoices : r.foundChoices);
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">Reading Strategy • Ask Questions</span>
+            <h3 class="font-display font-bold text-xl text-white mt-1">Complete the Language Frame!</h3>
+          </div>
+          <div class="w-full max-w-xl p-4 rounded-2xl bg-slate-900/90 border-2 border-cyan-400/30 space-y-2 text-sm sm:text-base">
+            <div><span class="text-cyan-400 font-bold">1. I read:</span> <span class="text-white font-semibold">"${r.read}"</span></div>
+            <div><span class="text-amber-400 font-bold">2. I ask:</span> <span class="${isStep1 ? 'text-amber-300 underline' : 'text-emerald-300 font-semibold'}">${isStep1 ? '________ ?' : r.askAns}</span></div>
+            <div><span class="text-emerald-400 font-bold">3. I read again and found out:</span> <span class="text-slate-400">${isStep1 ? '________' : 'Pick below!'}</span></div>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 w-full max-w-xl">
+            ${choices.map(c => `
+              <button onclick="checkZ2Frame('${c.replace(/'/g, "\\'")}')" class="btn-3d p-3.5 rounded-2xl bg-indigo-600/80 border-2 border-indigo-300/30 text-white font-bold text-sm sm:text-base">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkZ2Frame(choice) {
+      if (STATE.locked) return;
+      const r = Z2_ROUNDS[STATE.roundIndex];
+      if (z2FrameStep === 0) {
+        if (choice === r.askAns) {
+          AudioEngine.correct(2);
+          z2FrameStep = 1;
+          renderZ2Frame(r);
+        } else {
+          recordAnswer(false, 'reading', '❌ Pick the question that matches "the paper"!');
+        }
+      } else {
+        STATE.locked = true;
+        stopTimer();
+        const ok = choice === r.foundAns;
+        if (recordAnswer(ok, 'reading')) {
+          STATE.roundIndex++;
+          setTimeout(renderZone2Round, 800);
+        }
+      }
+    }
+
+    function tapRhymeWord(cleanWord, idx) {
+      if (STATE.locked) return;
+      AudioEngine.click();
+      const btn = document.getElementById(`rhyme-w-${idx}`);
+      const existing = z2SelectedRhymes.findIndex(x => x.idx === idx);
+      if (existing >= 0) {
+        z2SelectedRhymes.splice(existing, 1);
+        btn.classList.remove('bg-amber-400', 'text-slate-950', 'border-amber-200');
+        btn.classList.add('bg-slate-800', 'text-white', 'border-slate-600');
+      } else if (z2SelectedRhymes.length < 2) {
+        z2SelectedRhymes.push({ word: cleanWord, idx });
+        btn.classList.remove('bg-slate-800', 'text-white', 'border-slate-600');
+        btn.classList.add('bg-amber-400', 'text-slate-950', 'border-amber-200');
+      }
+      document.getElementById('rhyme-count').textContent = z2SelectedRhymes.length;
+
+      if (z2SelectedRhymes.length === 2) {
+        STATE.locked = true;
+        stopTimer();
+        const r = Z2_ROUNDS[STATE.roundIndex];
+        const picked = z2SelectedRhymes.map(x => x.word).sort().join('|');
+        const target = [...r.rhymes].sort().join('|');
+        const ok = picked === target;
+        if (recordAnswer(ok, 'reading', ok ? `✅ "${r.rhymes[0]}" and "${r.rhymes[1]}" rhyme!` : `❌ Rhyming pair: ${r.rhymes[0]} & ${r.rhymes[1]}`)) {
+          STATE.roundIndex++;
+          setTimeout(renderZone2Round, 900);
+        }
+      }
+    }
+
+    function checkZ2Trivia(idx) {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const r = Z2_ROUNDS[STATE.roundIndex];
+      if (recordAnswer(idx === r.ans, 'reading')) {
+        STATE.roundIndex++;
+        setTimeout(renderZone2Round, 800);
+      }
+    }
+
+    /* ============================================================
+       ZONE 3: PRIME MARKET VAULT — MONEY MATH, WANTS & NEEDS
+       ============================================================ */
+    const Z3_REGISTER_ORDERS = [
+      { item: "🎒 Backpack (Need)", targetCents: 141, label: "$1.41" },
+      { item: "🛹 Skateboard (Want)", targetCents: 1635, label: "$16.35" },
+      { item: "🥛 Milk & Newspaper", targetCents: 627, label: "$6.27" },
+      { item: "👟 School Shoes (Need)", targetCents: 2150, label: "$21.50" }
+    ];
+
+    const Z3_SORT_ITEMS = [
+      { text: "🍎 Healthy Food", mode: "nw", ans: "need" },
+      { text: "🛹 Skateboard", mode: "nw", ans: "want" },
+      { text: "👟 Shoes", mode: "nw", ans: "need" },
+      { text: "🏀 Basketball", mode: "nw", ans: "want" },
+      { text: "☀️ Sunshine", mode: "bf", ans: "free" },
+      { text: "🥛 Milk", mode: "bf", ans: "buy" },
+      { text: "🌳 The Park", mode: "bf", ans: "free" },
+      { text: "🧸 Toys", mode: "bf", ans: "buy" },
+      { text: "👫 Friends", mode: "bf", ans: "free" },
+      { text: "Rule: People SAVE money for things they...", mode: "rule", ans: "want" }
+    ];
+
+    let z3Queue = [];
+    let z3TrayCents = 0;
+
+    function startZone3() {
+      const reg = Z3_REGISTER_ORDERS.map(x => ({ stage: 'A', ...x }));
+      const srt = shuffle(Z3_SORT_ITEMS).slice(0, 6).map(x => ({ stage: 'B', ...x }));
+      z3Queue = [...reg, ...srt];
+      STATE.totalRounds = z3Queue.length;
+      renderZone3Round();
+    }
+
+    function renderZone3Round() {
+      if (STATE.roundIndex >= z3Queue.length) return finishZone(true);
+      const item = z3Queue[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+      z3TrayCents = 0;
+
+      const stage = document.getElementById('game-stage');
+      document.getElementById('hud-stage-label').textContent = item.stage === 'A'
+        ? `Stage A: Cash Register (${STATE.roundIndex + 1}/${z3Queue.length})`
+        : `Stage B: Rapid Sorter (${STATE.roundIndex + 1}/${z3Queue.length})`;
+
+      if (item.stage === 'A') {
+        STATE.hintAction = () => {
+          const rem = item.targetCents - z3TrayCents;
+          showToast(`💡 You need ${(rem / 100).toFixed(2)} more!`, 'info');
+        };
+        updateHUD();
+
+        const bills = [
+          { val: 2000, label: "$20", bg: "bg-emerald-700 border-emerald-300" },
+          { val: 1000, label: "$10", bg: "bg-emerald-600 border-emerald-300" },
+          { val: 500,  label: "$5",  bg: "bg-teal-600 border-teal-300" },
+          { val: 100,  label: "$1",  bg: "bg-green-600 border-green-300" }
+        ];
+        const coins = [
+          { val: 25, label: "25¢", sub: "Quarter", bg: "bg-slate-300 text-slate-900 border-slate-100" },
+          { val: 10, label: "10¢", sub: "Dime",    bg: "bg-slate-400 text-slate-950 border-slate-200" },
+          { val: 5,  label: "5¢",  sub: "Nickel",  bg: "bg-zinc-300 text-slate-900 border-zinc-100" },
+          { val: 1,  label: "1¢",  sub: "Penny",   bg: "bg-amber-600 text-white border-amber-300" }
+        ];
+
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-3 pop-in">
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 bg-slate-900/85 border-2 border-emerald-400/40 rounded-2xl p-3.5">
+              <div>
+                <div class="text-xs text-emerald-300 font-bold uppercase">Customer Order</div>
+                <div class="font-display font-bold text-lg sm:text-xl text-white">${item.item}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-400 font-bold uppercase">Exact Price</div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-amber-300">${item.label}</div>
+              </div>
+            </div>
+
+            <!-- Live Register Display -->
+            <div class="flex items-center gap-4">
+              <div class="px-6 py-2.5 rounded-2xl bg-slate-950 border-2 border-cyan-400/50 font-mono font-extrabold text-2xl sm:text-3xl text-emerald-400">
+                Tray: $<span id="z3-tray-val">0.00</span>
+              </div>
+              <button onclick="clearZ3Tray()" class="btn-3d px-4 py-2.5 rounded-xl bg-slate-700 text-white font-bold text-sm">Clear</button>
+              <button onclick="submitZ3Pay()" class="btn-3d px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-display font-bold text-lg">PAY! ✓</button>
+            </div>
+
+            <!-- Bills & Coins -->
+            <div class="w-full space-y-2.5">
+              <div class="grid grid-cols-4 gap-2">
+                ${bills.map(b => `
+                  <button onclick="addZ3Money(${b.val})" class="btn-3d py-3 rounded-xl ${b.bg} border-2 text-white font-display font-bold text-lg sm:text-xl">
+                    💵 ${b.label}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                ${coins.map(c => `
+                  <button onclick="addZ3Money(${c.val})" class="btn-3d py-2.5 rounded-full ${c.bg} border-2 font-display font-bold text-sm sm:text-base flex flex-col items-center leading-tight">
+                    <span>${c.label}</span>
+                    <span class="text-[10px] font-sans font-bold opacity-80">${c.sub}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        startTimer(28, () => {
+          if (recordAnswer(false, 'money', `⏱️ Time up! Price was ${item.label}`)) {
+            STATE.roundIndex++;
+            setTimeout(renderZone3Round, 800);
+          }
+        });
+      } else {
+        STATE.hintAction = () => showToast(`💡 Think: Is it essential / does it cost money?`, 'info');
+        updateHUD();
+        const isBF = item.mode === 'bf';
+        const leftBtn = isBF ? { val: 'buy', label: '🛒 Things We Buy', cls: 'bg-cyan-600' } : { val: 'need', label: '✅ NEED', cls: 'bg-emerald-600' };
+        const rightBtn = isBF ? { val: 'free', label: '✨ Things That Are Free', cls: 'bg-amber-500 text-slate-950' } : { val: 'want', label: '⭐ WANT', cls: 'bg-violet-600' };
+
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-5 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase">
+                ${isBF ? 'T-Chart Sorter' : 'Wants vs. Needs'}
+              </span>
+              <h3 class="font-display font-bold text-xl text-white mt-1">Sort this card into the right folder!</h3>
+            </div>
+            <div class="px-8 py-7 rounded-3xl bg-slate-900/90 border-2 border-amber-400/40 font-display font-bold text-2xl sm:text-3xl text-white text-center shadow-xl">
+              ${item.text}
+            </div>
+            <div class="grid grid-cols-2 gap-4 w-full max-w-lg">
+              <button onclick="checkZ3Sort('${leftBtn.val}')" class="btn-3d py-5 px-4 rounded-2xl ${leftBtn.cls} font-display font-bold text-xl border-2 border-white/20">${leftBtn.label}</button>
+              <button onclick="checkZ3Sort('${rightBtn.val}')" class="btn-3d py-5 px-4 rounded-2xl ${rightBtn.cls} font-display font-bold text-xl border-2 border-white/20">${rightBtn.label}</button>
+            </div>
+          </div>
+        `;
+        startTimer(14, () => {
+          if (recordAnswer(false, 'money', '⏱️ Time up!')) {
+            STATE.roundIndex++;
+            setTimeout(renderZone3Round, 800);
+          }
+        });
+      }
+    }
+
+    function addZ3Money(cents) {
+      if (STATE.locked) return;
+      AudioEngine.coin();
+      z3TrayCents += cents;
+      document.getElementById('z3-tray-val').textContent = (z3TrayCents / 100).toFixed(2);
+    }
+
+    function clearZ3Tray() {
+      AudioEngine.click();
+      z3TrayCents = 0;
+      document.getElementById('z3-tray-val').textContent = "0.00";
+    }
+
+    function submitZ3Pay() {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const item = z3Queue[STATE.roundIndex];
+      const ok = z3TrayCents === item.targetCents;
+      if (recordAnswer(ok, 'money', ok ? `✅ Exact change: ${item.label}!` : `❌ You paid $${(z3TrayCents/100).toFixed(2)}, needed ${item.label}`)) {
+        STATE.roundIndex++;
+        setTimeout(renderZone3Round, 850);
+      }
+    }
+
+    function checkZ3Sort(choice) {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const item = z3Queue[STATE.roundIndex];
+      if (recordAnswer(choice === item.ans, 'money')) {
+        STATE.roundIndex++;
+        setTimeout(renderZone3Round, 750);
+      }
+    }
+
+    /* ============================================================
+       ZONE 4: FACTORY CONVEYOR — GRAMMAR REPAIR LAB
+       ============================================================ */
+    const Z4_SENTENCES = [
+      { words: ["I", "likes", "to", "swim."], badIdx: 1, fix: "like", opts: ["like", "is", "has"], rule: "Use 'like' with I." },
+      { words: ["They", "has", "many", "books."], badIdx: 1, fix: "have", opts: ["have", "is", "was"], rule: "Plural 'They' uses 'have'." },
+      { words: ["The", "truck", "are", "big."], badIdx: 2, fix: "is", opts: ["is", "have", "am"], rule: "One truck (singular) uses 'is'." },
+      { words: ["The", "truck", "have", "a", "flat", "tire."], badIdx: 2, fix: "has", opts: ["has", "are", "is"], rule: "One truck (singular) uses 'has'." },
+      { words: ["The", "boxes", "is", "heavy."], badIdx: 2, fix: "are", opts: ["are", "has", "am"], rule: "More than one box uses 'are'." },
+      { words: ["Three", "trucks", "has", "big", "wheels."], badIdx: 2, fix: "have", opts: ["have", "is", "has"], rule: "Three trucks (plural) uses 'have'." },
+      { words: ["One", "van", "are", "on", "the", "road."], badIdx: 2, fix: "is", opts: ["is", "have", "were"], rule: "One van (singular) uses 'is'." },
+      { words: ["We", "earns", "money", "at", "the", "store."], badIdx: 1, fix: "earn", opts: ["earn", "is", "has"], rule: "Plural 'We' uses 'earn'." }
+    ];
+
+    let z4Step = 1; // 1 = find broken word, 2 = pick replacement
+
+    function startZone4() {
+      STATE.totalRounds = Z4_SENTENCES.length;
+      renderZone4Round();
+    }
+
+    function renderZone4Round() {
+      if (STATE.roundIndex >= Z4_SENTENCES.length) return finishZone(true);
+      const s = Z4_SENTENCES[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+      z4Step = 1;
+
+      STATE.hintAction = () => {
+        const el = document.getElementById(`z4-w-${s.badIdx}`);
+        if (el) el.classList.add('ring-4', 'ring-amber-400');
+        showToast('💡 Highlighted the broken verb!', 'info');
+      };
+      updateHUD();
+      document.getElementById('hud-stage-label').textContent = `Repair ${STATE.roundIndex + 1}/${Z4_SENTENCES.length}`;
+
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase">Factory Grammar Lab</span>
+            <h3 id="z4-prompt" class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+              Step 1: Tap the BROKEN word in this sentence!
+            </h3>
+          </div>
+
+          <!-- Conveyor Belt + Sentence Crate -->
+          <div class="w-full max-w-2xl">
+            <div class="p-5 sm:p-6 rounded-t-3xl bg-slate-900/90 border-2 border-rose-400/40 flex flex-wrap justify-center gap-2.5">
+              ${s.words.map((w, i) => `
+                <button id="z4-w-${i}" onclick="tapZ4Word(${i})" class="btn-3d px-4 py-2.5 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white font-display font-bold text-xl sm:text-2xl hover:border-rose-400">
+                  ${w}
+                </button>
+              `).join('')}
+            </div>
+            <div class="h-6 rounded-b-xl conveyor-belt border-t-2 border-slate-500"></div>
+          </div>
+
+          <!-- Step 2 Replacement Tray -->
+          <div id="z4-fix-tray" class="min-h-[72px] flex items-center justify-center gap-3 w-full">
+            <span class="text-xs sm:text-sm text-slate-400 font-semibold">Tap the broken verb above to open the welding tools...</span>
+          </div>
+        </div>
+      `;
+
+      startTimer(20, () => {
+        if (recordAnswer(false, 'grammar', `⏱️ Time up! ${s.rule}`)) {
+          STATE.roundIndex++;
+          setTimeout(renderZone4Round, 900);
+        }
+      });
+    }
+
+    function tapZ4Word(idx) {
+      if (STATE.locked || z4Step !== 1) return;
+      const s = Z4_SENTENCES[STATE.roundIndex];
+      if (idx === s.badIdx) {
+        AudioEngine.correct(1);
+        z4Step = 2;
+        const btn = document.getElementById(`z4-w-${idx}`);
+        btn.classList.remove('bg-slate-800', 'border-slate-600');
+        btn.classList.add('bg-rose-600', 'border-amber-300', 'line-through');
+        document.getElementById('z4-prompt').textContent = 'Step 2: Weld the CORRECT verb in its place!';
+        document.getElementById('z4-fix-tray').innerHTML = shuffle(s.opts).map(opt => `
+          <button onclick="checkZ4Fix('${opt}')" class="btn-3d px-6 py-3.5 rounded-2xl bg-emerald-500 text-slate-950 font-display font-bold text-xl">
+            🔧 ${opt}
+          </button>
+        `).join('');
+      } else {
+        recordAnswer(false, 'grammar', '❌ That word is fine! Look at the verb.');
+      }
+    }
+
+    function checkZ4Fix(opt) {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const s = Z4_SENTENCES[STATE.roundIndex];
+      const ok = opt === s.fix;
+      if (recordAnswer(ok, 'grammar', ok ? `✅ Fixed! ${s.rule}` : `❌ Correct verb: "${s.fix}". ${s.rule}`)) {
+        STATE.roundIndex++;
+        setTimeout(renderZone4Round, 950);
+      }
+    }
+
+    /* ============================================================
+       ZONE 5: NEIGHBORHOOD DISPATCH — VOCABULARY & ACADEMIC TALK
+       ============================================================ */
+    const Z5_ROUNDS = [
+      { tag: "Key Word Cloze", q: "A _____ is work someone does for money, such as cutting hair.", opts: ["service", "factory", "ship", "neighborhood"], ans: "service" },
+      { tag: "Key Word Cloze", q: "I _____ my money to see what I can buy.", opts: ["count", "bring", "ship", "store"], ans: "count" },
+      { tag: "Key Word Cloze", q: "The boy works hard to _____ money.", opts: ["earn", "delivery", "worker", "count"], ans: "earn" },
+      { tag: "Key Word Cloze", q: "I _____ my backpack to school every morning.", opts: ["bring", "earn", "service", "factory"], ans: "bring" },
+      { tag: "Key Word Cloze", q: "A _____ at the restaurant makes breakfast.", opts: ["worker", "delivery", "store", "ship"], ans: "worker" },
+      { tag: "Key Word Cloze", q: "Boxes are made in a _____ and sent to a _____.", opts: ["factory / store", "service / count", "earn / bring", "ship / earn"], ans: "factory / store" },
+      { tag: "Words to Know", q: "_____ can I get a new notebook?", opts: ["How", "What", "Where"], ans: "How" },
+      { tag: "Words to Know", q: "_____ do trucks deliver to neighborhoods?", opts: ["What", "How", "Where"], ans: "What" },
+      { tag: "Words to Know", q: "_____ did you get that pink backpack?", opts: ["Where", "What", "How"], ans: "Where" },
+      { tag: "Academic Talk Q&A", q: 'Match the best answer to: "Why do you need a notebook?"', opts: ["I need a notebook because this one is old.", "You can buy a notebook in the 100-yen shop.", "Trucks on roads carry loads."], ans: "I need a notebook because this one is old." }
+    ];
+
+    function startZone5() {
+      STATE.totalRounds = Z5_ROUNDS.length;
+      renderZone5Round();
+    }
+
+    function renderZone5Round() {
+      if (STATE.roundIndex >= Z5_ROUNDS.length) return finishZone(true);
+      const r = Z5_ROUNDS[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+
+      STATE.hintAction = () => {
+        const wrong = [...document.querySelectorAll('.z5-opt')].filter(b => b.dataset.val !== r.ans);
+        if (wrong.length) wrong[0].disabled = true;
+        showToast('💡 Eliminated 1 wrong option!', 'info');
+      };
+      updateHUD();
+      document.getElementById('hud-stage-label').textContent = `${r.tag} (${STATE.roundIndex + 1}/${Z5_ROUNDS.length})`;
+
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-5 pop-in">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-violet-500/20 text-violet-300 text-xs font-bold uppercase">${r.tag}</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-2 max-w-2xl">${r.q}</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+            ${shuffle(r.opts).map(o => `
+              <button data-val="${o}" onclick="checkZ5('${o.replace(/'/g, "\\'")}')" class="z5-opt btn-3d p-4 rounded-2xl bg-slate-800/90 border-2 border-violet-400/30 hover:border-amber-400 text-white font-display font-bold text-base sm:text-lg">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      startTimer(18, () => {
+        if (recordAnswer(false, 'vocab', `⏱️ Time up! Answer: ${r.ans}`)) {
+          STATE.roundIndex++;
+          setTimeout(renderZone5Round, 800);
+        }
+      });
+    }
+
+    function checkZ5(choice) {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const r = Z5_ROUNDS[STATE.roundIndex];
+      if (recordAnswer(choice === r.ans, 'vocab')) {
+        STATE.roundIndex++;
+        setTimeout(renderZone5Round, 750);
+      }
+    }
+
+    /* ============================================================
+       ZONE 6: IDEA WEB ARCHITECT — INTERACTIVE THINKING MAP
+       ============================================================ */
+    const Z6_WEBS = [
+      {
+        center: "How do we get what we need and want?",
+        correct: ["parents", "delivery", "Internet", "store"],
+        distractors: ["sunshine", "sleep", "clouds"]
+      },
+      {
+        center: "How do goods get to stores and people?",
+        correct: ["trucks", "ships", "trains", "workers"],
+        distractors: ["pencils", "pillows", "swings"]
+      },
+      {
+        center: "What do I need for school?",
+        correct: ["backpack", "pencils", "books", "notebook"],
+        distractors: ["skateboard", "flat tire", "frying pan"]
+      },
+      {
+        center: "To the Store — Rhyming Words",
+        correct: ["store", "more", "complete", "eat"],
+        distractors: ["truck", "list", "need"]
+      }
+    ];
+
+    let z6Found = [];
+
+    function startZone6() {
+      STATE.totalRounds = Z6_WEBS.length;
+      renderZone6Round();
+    }
+
+    function renderZone6Round() {
+      if (STATE.roundIndex >= Z6_WEBS.length) return finishZone(true);
+      const web = Z6_WEBS[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+      z6Found = [];
+
+      STATE.hintAction = () => {
+        const missing = web.correct.find(c => !z6Found.includes(c));
+        if (missing) showToast(`💡 Try tapping "${missing}"!`, 'info');
+      };
+      updateHUD();
+      document.getElementById('hud-stage-label').textContent = `Idea Web ${STATE.roundIndex + 1}/${Z6_WEBS.length}`;
+
+      const chips = shuffle([...web.correct, ...web.distractors]);
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold uppercase">Thinking Map • Idea Web</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white mt-1">Select the 4 TRUE details that belong in this Idea Web!</h3>
+          </div>
+
+          <!-- Center Hub & 4 Sockets -->
+          <div class="w-full max-w-2xl bg-slate-900/80 border-2 border-sky-400/30 rounded-3xl p-4 flex flex-col items-center gap-3">
+            <div class="px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-display font-bold text-base sm:text-lg text-center shadow-lg">
+              ${web.center}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full">
+              ${[0, 1, 2, 3].map(i => `
+                <div id="z6-slot-${i}" class="h-12 rounded-xl border-2 border-dashed border-sky-400/40 bg-slate-800/60 flex items-center justify-center font-display font-bold text-sm text-slate-400">
+                  Detail ${i + 1}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Floating Chips -->
+          <div class="flex flex-wrap justify-center gap-2.5 w-full max-w-2xl">
+            ${chips.map(c => `
+              <button id="z6-chip-${c.replace(/\s+/g,'_')}" onclick="tapZ6Chip('${c}')" class="btn-3d px-4 py-2.5 rounded-2xl bg-slate-800 border-2 border-slate-600 hover:border-sky-400 text-white font-display font-bold text-base">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      startTimer(26, () => {
+        if (recordAnswer(false, 'ideaweb', '⏱️ Time up!')) {
+          STATE.roundIndex++;
+          setTimeout(renderZone6Round, 800);
+        }
+      });
+    }
+
+    function tapZ6Chip(word) {
+      if (STATE.locked || z6Found.includes(word)) return;
+      const web = Z6_WEBS[STATE.roundIndex];
+      const chipBtn = document.getElementById(`z6-chip-${word.replace(/\s+/g,'_')}`);
+
+      if (web.correct.includes(word)) {
+        const slotIdx = z6Found.length;
+        z6Found.push(word);
+        AudioEngine.correct(z6Found.length);
+        chipBtn.disabled = true;
+        const slot = document.getElementById(`z6-slot-${slotIdx}`);
+        slot.className = "h-12 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 flex items-center justify-center font-display font-bold text-sm text-emerald-300 pop-in";
+        slot.textContent = "✓ " + word;
+
+        if (z6Found.length === 4) {
+          STATE.locked = true;
+          stopTimer();
+          if (recordAnswer(true, 'ideaweb', '✅ Idea Web Complete!')) {
+            STATE.roundIndex++;
+            setTimeout(renderZone6Round, 900);
+          }
+        }
+      } else {
+        chipBtn.classList.add('bg-rose-700', 'border-rose-400');
+        recordAnswer(false, 'ideaweb', `❌ "${word}" doesn't fit this Big Idea!`);
+      }
+    }
+
+    /* ============================================================
+       ZONE 7: POST OFFICE STUDIO — THANK YOU LETTER & FOCUS LAB
+       ============================================================ */
+    const Z7_ROUNDS = [
+      { stage: "Stage A: Letter Blueprint", q: 'Which part of Sophie\'s Thank You Letter is "May 1"?', opts: ["Date", "Greeting", "Closing", "Signature"], ans: "Date" },
+      { stage: "Stage A: Letter Blueprint", q: 'Which part of the letter is "Dear Aunt Olga,"?', opts: ["Greeting", "Date", "Body & Focus", "Signature"], ans: "Greeting" },
+      { stage: "Stage A: Letter Blueprint", q: 'Which part is "I needed a backpack for my books. I wanted a pink one."?', opts: ["Body & Focus", "Greeting", "Closing", "Date"], ans: "Body & Focus" },
+      { stage: "Stage A: Letter Blueprint", q: 'Which part of the letter is "Love,"?', opts: ["Closing", "Signature", "Greeting", "Date"], ans: "Closing" },
+      { stage: "Stage B: Revision Checklist", q: 'Spot the error in this draft: "Thank you! You has the best gifts."', opts: ['Change "has" to "have"', 'Change "gifts" to "gift"', 'Remove "Thank you"'], ans: 'Change "has" to "have"' },
+      { stage: "Stage B: Revision Checklist", q: 'Which 3 things are on the Thank You Letter Revision Checklist?', opts: ['Action verbs, subject-verb agreement, spelling errors', 'Rhyme, coins, cranes', 'Maps, ships, trains'], ans: 'Action verbs, subject-verb agreement, spelling errors' },
+      { stage: "Stage C: Focus Detective", q: 'Letter: "Dear Grandpa, Thank you for the bike! I needed a way to ride to the park. I wanted a blue one. Love, Leo." What is the FOCUS?', opts: ['A blue bike to ride to the park', 'A pink backpack for books', 'A newspaper delivery'], ans: 'A blue bike to ride to the park' },
+      { stage: "Stage C: Focus Detective", q: 'Letter: "Dear Mom, Thanks for the warm coat! I needed it for winter. I wanted one with big pockets. Love, Mia." Why did Mia WANT it?', opts: ['She wanted one with big pockets.', 'She wanted to go swimming.', 'She wanted to earn coins.'], ans: 'She wanted one with big pockets.' }
+    ];
+
+    function startZone7() {
+      STATE.totalRounds = Z7_ROUNDS.length;
+      renderZone7Round();
+    }
+
+    function renderZone7Round() {
+      if (STATE.roundIndex >= Z7_ROUNDS.length) return finishZone(true);
+      const r = Z7_ROUNDS[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+
+      STATE.hintAction = () => {
+        const wrong = [...document.querySelectorAll('.z7-opt')].filter(b => b.dataset.val !== r.ans);
+        if (wrong.length) wrong[0].disabled = true;
+        showToast('💡 Eliminated 1 wrong choice!', 'info');
+      };
+      updateHUD();
+      document.getElementById('hud-stage-label').textContent = `${r.stage} (${STATE.roundIndex + 1}/${Z7_ROUNDS.length})`;
+
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-300 text-xs font-bold uppercase">${r.stage}</span>
+            <h3 class="font-display font-bold text-lg sm:text-2xl text-white mt-2 max-w-2xl">${r.q}</h3>
+          </div>
+          <div class="grid grid-cols-1 gap-3 w-full max-w-xl">
+            ${shuffle(r.opts).map(o => `
+              <button data-val="${o}" onclick="checkZ7('${o.replace(/'/g, "\\'")}')" class="z7-opt btn-3d p-4 rounded-2xl bg-slate-800/90 border-2 border-fuchsia-400/30 hover:border-amber-400 text-white font-bold text-sm sm:text-base text-left">
+                ✉️ ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      startTimer(20, () => {
+        if (recordAnswer(false, 'writing', `⏱️ Time up!`)) {
+          STATE.roundIndex++;
+          setTimeout(renderZone7Round, 800);
+        }
+      });
+    }
+
+    function checkZ7(choice) {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const r = Z7_ROUNDS[STATE.roundIndex];
+      if (recordAnswer(choice === r.ans, 'writing')) {
+        STATE.roundIndex++;
+        setTimeout(renderZone7Round, 800);
+      }
+    }
+
+    /* ============================================================
+       ZONE 8 (FINAL BOSS): THE GRAND PRIME DELIVERY SHOWDOWN
+       ============================================================ */
+    const BOSS_QUESTIONS = [
+      { domain: 'phonics', tag: 'Phonics Trap', q: 'Which word is a TRAP (NOT a Long i sound)?', opts: ['eight', 'bright', 'pie', 'fly'], ans: 'eight' },
+      { domain: 'money', tag: 'Coin Math', q: '2 Quarters + 2 Dimes + 1 Nickel = ?', opts: ['75¢', '65¢', '80¢', '55¢'], ans: '75¢' },
+      { domain: 'grammar', tag: 'Grammar Sniper', q: 'Fix: "The boxes ___ cans in them."', opts: ['have', 'has', 'is', 'am'], ans: 'have' },
+      { domain: 'vocab', tag: 'Vocab Blast', q: 'Work someone does for money (like cutting hair) is a...', opts: ['service', 'factory', 'ship', 'store'], ans: 'service' },
+      { domain: 'reading', tag: 'Rhyme Strike', q: 'In "Delivery", which word rhymes with "roads"?', opts: ['loads', 'trucks', 'eight', 'wait'], ans: 'loads' },
+      { domain: 'reading', tag: 'Author Check', q: 'Who wrote the poem "Delivery"?', opts: ['Anastasia Suen', 'Wade Zahares', 'Sophie'], ans: 'Anastasia Suen' },
+      { domain: 'ideaweb', tag: 'Idea Web', q: 'Which does NOT belong in "How do we get what we need and want?"', opts: ['clouds', 'delivery', 'Internet', 'store'], ans: 'clouds' },
+      { domain: 'writing', tag: 'Letter Studio', q: 'In Sophie\'s Thank You Letter, "Love," is the...', opts: ['Closing', 'Greeting', 'Date', 'Focus'], ans: 'Closing' },
+      { domain: 'phonics', tag: 'Spelling Forge', q: 'Complete the Long-i word: "fl [___] t"', opts: ['igh', 'ie', 'y'], ans: 'igh' },
+      { domain: 'grammar', tag: 'Grammar Sniper', q: 'Fix: "The truck ___ a flat tire."', opts: ['has', 'have', 'are', 'am'], ans: 'has' },
+      { domain: 'money', tag: 'Money Rule', q: 'People PAY money for things they...', opts: ['need', 'dream', 'forget'], ans: 'need' },
+      { domain: 'vocab', tag: 'W-Word', q: '"___ can I get a new notebook?"', opts: ['How', 'What', 'Who'], ans: 'How' }
+    ];
+
+    let bossHP = 100;
+
+    function startZone8() {
+      bossHP = 100;
+      STATE.totalRounds = BOSS_QUESTIONS.length;
+      renderZone8Round();
+    }
+
+    function renderZone8Round() {
+      if (bossHP <= 0 || STATE.roundIndex >= BOSS_QUESTIONS.length) {
+        return finishZone(true);
+      }
+      const q = BOSS_QUESTIONS[STATE.roundIndex];
+      STATE.hintUsed = false;
+      STATE.locked = false;
+
+      STATE.hintAction = () => {
+        const wrong = [...document.querySelectorAll('.boss-opt')].filter(b => b.dataset.val !== q.ans);
+        if (wrong.length) wrong[0].disabled = true;
+        showToast('💡 Boss shield weakened! 1 wrong choice removed.', 'info');
+      };
+      updateHUD();
+      document.getElementById('hud-stage-label').textContent = `Boss Attack ${STATE.roundIndex + 1}/${BOSS_QUESTIONS.length}`;
+
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-3 pop-in">
+          <!-- Boss Arena Header -->
+          <div class="w-full flex items-center justify-between gap-4 bg-slate-900/85 border-2 border-rose-500/40 rounded-2xl p-3">
+            <div class="flex items-center gap-3">
+              <div id="boss-sprite" class="text-4xl sm:text-5xl blimp-float">🎈</div>
+              <div>
+                <div class="font-display font-bold text-rose-400 text-sm sm:text-base uppercase">The Mix-Up Blimp</div>
+                <div class="w-36 sm:w-52 h-3 bg-slate-800 rounded-full overflow-hidden border border-white/15 mt-1">
+                  <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width:${bossHP}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold">${q.tag}</span>
+              <div class="text-xs font-bold text-slate-300 mt-1">HP: ${Math.max(0, Math.round(bossHP))}%</div>
+            </div>
+          </div>
+
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-white text-center max-w-2xl my-1">${q.q}</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+            ${shuffle(q.opts).map(o => `
+              <button data-val="${o}" onclick="checkBoss('${o.replace(/'/g, "\\'")}')" class="boss-opt btn-3d p-4 rounded-2xl bg-gradient-to-r from-slate-800 to-slate-900 border-2 border-amber-400/30 hover:border-amber-400 text-white font-display font-bold text-base sm:text-lg">
+                🚀 ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      startTimer(15, () => {
+        if (recordAnswer(false, q.domain, '💥 Boss hit your truck!')) {
+          STATE.roundIndex++;
+          setTimeout(renderZone8Round, 800);
+        }
+      });
+    }
+
+    function checkBoss(choice) {
+      if (STATE.locked) return;
+      STATE.locked = true;
+      stopTimer();
+      const q = BOSS_QUESTIONS[STATE.roundIndex];
+      const ok = choice === q.ans;
+      if (ok) {
+        const dmg = 9 + Math.min(6, STATE.streak * 2);
+        bossHP = Math.max(0, bossHP - dmg);
+        AudioEngine.bossHit();
+        const sprite = document.getElementById('boss-sprite');
+        if (sprite) sprite.classList.add('boss-hit');
+        const hpBar = document.getElementById('boss-hp-bar');
+        if (hpBar) hpBar.style.width = bossHP + '%';
+      }
+      if (recordAnswer(ok, q.domain, ok ? `🚀 DIRECT HIT! Boss HP: ${Math.round(bossHP)}%` : `💥 Missed! Answer: ${q.ans}`)) {
+        STATE.roundIndex++;
+        setTimeout(renderZone8Round, 800);
+      }
+    }
+
+    /* ============================================================
+       6. BOOTSTRAP
+       ============================================================ */
+    window.onload = function () {
+      initParticles();
+      // Preload voices for Web Speech API
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+    };
+  </script>
+</body>
+</html>
